@@ -719,7 +719,7 @@ public class MainActivity extends Activity {
 
         LinearLayout top = ui.row();
         top.addView(lang.pill, ui.wrap(0));
-        top.addView(new View(this), ui.weight(1, 0));
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f)); // spacer (a bare View with wrap_content would take all the height)
         ImageView again = ui.iconButton(R.drawable.ic_volume, "再唸一次", isA ? ui.accent : ui.chipText, ui.surface, 44, 11);
         top.addView(again, ui.size(44, 44, 0));
         p.addView(top);

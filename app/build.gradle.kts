@@ -48,6 +48,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Smaller sideload APKs (one per CPU type). Play users get the AAB, which Play splits by itself.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = false
+        }
+    }
+
     lint {
         abortOnError = false
     }

@@ -15,7 +15,8 @@
 • 文字翻譯：輸入文字立即翻譯，可朗讀、複製
 • 語音翻譯：按下麥克風說話，自動辨識、翻譯並唸出來
 • 對話模式：手機平放在兩人中間，上下兩面各朝一人。你說中文，對方那面顯示並唸出他的語言；他回答，你這面就出現中文。隨時可以「再唸一次」
-• 常用語：28 句旅遊必備句子，點一下就翻譯並朗讀
+• 常用語：42 句旅遊必備句子，依用餐、交通、購物、住宿、緊急分類，點一下就翻譯並朗讀
+• 翻譯紀錄：最近 30 筆自動保存（只存在手機），點一下就能再用；支援深色模式
 
 【可離線翻譯】
 使用 Google ML Kit 在手機上翻譯，每種語言第一次使用時下載一次模型（約 30MB），之後沒有網路也能翻譯，文字不會上傳。
@@ -48,7 +49,8 @@ FOUR WAYS TO TRANSLATE
 • Text: type, translate, listen or copy
 • Voice: tap the mic and speak; it is recognized, translated and read aloud
 • Conversation: lay the phone between two people, each panel faces one person. Speak, and the other side shows and reads the translation in their language. Tap "read again" anytime
-• Phrasebook: 28 essential travel phrases, one tap to translate and speak
+• Phrasebook: 42 essential travel phrases in categories (dining, transport, shopping, hotel, emergency), one tap to translate and speak
+• History: your last 30 translations, stored only on your phone; dark mode supported
 
 WORKS OFFLINE
 Translation runs on your device with Google ML Kit. Each language downloads a model once (about 30 MB); after that no internet is needed and your text stays on your phone.

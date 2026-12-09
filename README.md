@@ -11,10 +11,12 @@ An open-source Android translator for text, voice and face-to-face conversations
 
 | 分頁 | 說明 |
 |---|---|
-| 文字 | 輸入文字 → 翻譯 → 朗讀、複製 |
+| 翻譯 | 打字或用說的輸入 → 翻譯 → 朗讀、複製、分享；保留最近 30 筆翻譯紀錄（只存在手機） |
 | 語音 | 按麥克風說話 → 辨識 → 翻譯 → 自動朗讀 |
 | 對話 | 手機平放在兩人中間，上下兩個面板各朝一人；一方說話，翻譯出現在另一方那面並唸出來，可「再唸一次」、翻轉上方面板、交換語言 |
-| 常用語 | 28 句旅遊常用語，點一下就翻譯並朗讀 |
+| 常用語 | 42 句旅遊常用語，分問候／用餐／交通／購物／住宿／緊急，點一下就翻譯並朗讀 |
+
+介面支援深色模式，語言選單可搜尋。
 
 支援 41 種語言（中文繁體／簡體、英、日、韓、泰、越、印尼、法、德、西……）。
 
@@ -36,11 +38,13 @@ An open-source Android translator for text, voice and face-to-face conversations
 需要 JDK 17、Android SDK（platform 36）與 Gradle 8.14 以上：
 
 ```bash
-gradle :app:assembleRelease   # APK（沒有設定上傳金鑰時用 debug 金鑰簽章）
-gradle :app:bundleRelease     # AAB（Google Play 用）
+gradle :app:bundleRelease                  # AAB（Google Play 用）
+gradle :app:assembleRelease -PsplitApks    # 依 CPU 分開的 APK（arm64 / armv7），側載測試用
 ```
 
-每次 push 到 `main`，GitHub Actions 會自動產出 AAB 與 APK（在 Actions 的 Artifacts 下載）。`versionCode` 自動使用 Actions 的執行編號。
+沒有設定上傳金鑰時，release 會用 debug 金鑰簽章。每次 push 到 `main`，GitHub Actions 會自動產出 AAB 與 APK（在 Actions 的 Artifacts 下載），並把測試版 APK 放到 [Releases 的 latest](https://github.com/eddiechen1234/pocket-interpreter/releases/tag/latest)。`versionCode` 自動使用 Actions 的執行編號。
+
+商店截圖：`adb shell am start -n io.github.eddiechen1234.pocketinterpreter/.MainActivity --ei demo 0`（0～3 對應四個分頁，會填入範例內容且不發聲）。
 
 ### Google Play 上傳金鑰
 
@@ -58,10 +62,15 @@ gradle :app:bundleRelease     # AAB（Google Play 用）
 ## 專案結構
 
 ```
-app/src/main/java/.../MainActivity.java   全部程式（純 Android framework UI＋ML Kit）
-app/src/main/res/                         圖示、字串
+app/src/main/java/.../
+  MainActivity.java     畫面、語音辨識、朗讀（純 Android framework UI，不用 AndroidX）
+  TranslateEngine.java  ML Kit 離線翻譯＋MyMemory 備援
+  Ui.java               深淺色配色與元件
+  Lang.java             語言與常用語資料
+  History.java          翻譯紀錄（SharedPreferences）
+app/src/main/res/                         圖示（Material Icons, Apache-2.0）、字串、主題
 docs/                                     隱私權政策（GitHub Pages）
-store/                                    Google Play 商店圖片與文案
+store/                                    Google Play 商店圖片、文案、問卷答案、封閉測試做法
 .github/workflows/build.yml               CI：編譯 AAB / APK
 ```
 

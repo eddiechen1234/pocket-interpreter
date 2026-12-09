@@ -1059,7 +1059,7 @@ public class MainActivity extends Activity {
                 break;
             case 2:
                 cA.set(1); cB.set(0);
-                cTextB.setText("你好！請問可以幫我們拍張照嗎？");
+                cTextB.setText("你好！請問洗手間在哪裡？");
                 cTextA.setText("翻譯中…");
                 translate(cTextB.getText().toString(), cB, cA, (r, s) -> cTextA.setText(r), () -> {});
                 break;

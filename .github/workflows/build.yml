@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # to publish the test APK to the "latest" pre-release
 
 jobs:
   build:
@@ -49,3 +49,16 @@ jobs:
             app/build/outputs/bundle/release/*.aab
             app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      # Test APK for sideloading (signed with the upload key). Play users get the AAB build.
+      - name: Publish test APK to the "latest" pre-release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.UPLOAD_KEYSTORE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk pocket-interpreter.apk
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest --prerelease --title "最新測試版 / Latest test build" \
+              --notes "每次更新 main 自動產生的測試版 APK。正式版請到 Google Play 下載。 / Test APK built from main; get the stable app on Google Play."
+          fi
+          gh release upload latest pocket-interpreter.apk --clobber

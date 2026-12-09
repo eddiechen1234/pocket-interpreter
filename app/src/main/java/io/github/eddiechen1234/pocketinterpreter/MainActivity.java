@@ -118,17 +118,20 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 30) {
             // Edge-to-edge (required from targetSdk 35); insets are applied in buildUi()
             getWindow().setDecorFitsSystemWindows(false);
+        } else {
+            getWindow().setStatusBarColor(ui.headerStart);
+            getWindow().setNavigationBarColor(ui.surface);
+        }
+        buildUi();
+        if (Build.VERSION.SDK_INT >= 30) {
+            // Only valid once the content view (and so the decor view) exists
             WindowInsetsController c = getWindow().getInsetsController();
             if (c != null) {
                 c.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
                 c.setSystemBarsAppearance(ui.dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
                         WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
             }
-        } else {
-            getWindow().setStatusBarColor(ui.headerStart);
-            getWindow().setNavigationBarColor(ui.surface);
         }
-        buildUi();
         tts = new TextToSpeech(getApplicationContext(), s -> {
             ttsReady = s == TextToSpeech.SUCCESS;
             if (!ttsReady) main.post(() -> toast("語音朗讀引擎無法啟動", true));

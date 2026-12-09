@@ -112,8 +112,12 @@ final class TranslateEngine {
         if (a == null || b == null) return new Result(myMemory(q, from, to), ONLINE);
 
         Translator tr = translator(a, b);
+        // ML Kit's Chinese model is trained on Simplified text: Traditional input gives clearly worse results
+        // (e.g. 拍張照 -> "photo of Zhang Zhao"), so convert it first.
+        String mq = q;
+        if ("zh-TW".equals(from)) { String s = toHans(q); if (s != null) mq = s; }
         if (modelReady(a) && modelReady(b)) {
-            return finish(Tasks.await(tr.translate(q), 30, TimeUnit.SECONDS), q, from, to);
+            return finish(Tasks.await(tr.translate(mq), 30, TimeUnit.SECONDS), q, from, to);
         }
 
         // First use of this pair: download the model in the background, translate online meanwhile
@@ -124,7 +128,7 @@ final class TranslateEngine {
         } catch (Exception online) {
             status.show("線上翻譯無法使用（" + online.getMessage() + "），等待離線模型下載完成…", false);
             Tasks.await(d, 180, TimeUnit.SECONDS);
-            return finish(Tasks.await(tr.translate(q), 30, TimeUnit.SECONDS), q, from, to);
+            return finish(Tasks.await(tr.translate(mq), 30, TimeUnit.SECONDS), q, from, to);
         }
     }
 

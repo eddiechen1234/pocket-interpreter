@@ -40,7 +40,9 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
-        run: gradle --no-daemon :app:bundleRelease :app:assembleRelease
+        run: |
+          gradle --no-daemon :app:bundleRelease
+          gradle --no-daemon :app:assembleRelease -PsplitApks
 
       - uses: actions/upload-artifact@v5
         with:

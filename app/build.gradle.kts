@@ -14,7 +14,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.eddiechen1234.pocketinterpreter"
+        applicationId = "com.eddiechen.pocketinterpreter"
         minSdk = 24
         targetSdk = 36
         // Every CI run gets a higher versionCode, so any build can be uploaded to Play.

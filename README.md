@@ -44,7 +44,7 @@ gradle :app:assembleRelease -PsplitApks    # 依 CPU 分開的 APK（arm64 / arm
 
 沒有設定上傳金鑰時，release 會用 debug 金鑰簽章。每次 push 到 `main`，GitHub Actions 會自動產出 AAB 與 APK（在 Actions 的 Artifacts 下載），並把測試版 APK 放到 [Releases 的 latest](https://github.com/eddiechen1234/pocket-interpreter/releases/tag/latest)。`versionCode` 自動使用 Actions 的執行編號。
 
-商店截圖：`adb shell am start -n io.github.eddiechen1234.pocketinterpreter/.MainActivity --ei demo 0`（0～3 對應四個分頁，會填入範例內容且不發聲）。
+商店截圖：`adb shell am start -n com.eddiechen.pocketinterpreter/io.github.eddiechen1234.pocketinterpreter.MainActivity --ei demo 0`（0～3 對應四個分頁，會填入範例內容且不發聲）。
 
 ### Google Play 上傳金鑰
 

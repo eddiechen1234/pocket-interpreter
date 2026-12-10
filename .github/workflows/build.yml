@@ -64,5 +64,6 @@ jobs:
             gh release create latest --prerelease --title "最新測試版 / Latest test build" \
               --notes "每次更新 main 自動產生的測試版 APK（一般手機下載 arm64）。正式版請到 Google Play 下載。 / Test APKs built from main (most phones: arm64); get the stable app on Google Play."
           fi
-          gh release upload latest pocket-interpreter-arm64.apk pocket-interpreter-armv7.apk --clobber
+          cp app/build/outputs/bundle/release/app-release.aab pocket-interpreter.aab
+          gh release upload latest pocket-interpreter-arm64.apk pocket-interpreter-armv7.apk pocket-interpreter.aab --clobber
           gh release delete-asset latest pocket-interpreter.apk -y || true

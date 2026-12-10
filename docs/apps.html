@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eddie 的 App：山徑導航 & 隨身口譯｜測試招募</title>
+<meta name="description" content="自己開發的兩個 Android App：山徑導航（登山叉路提醒）與隨身口譯（離線翻譯）。正在 Google Play 封閉測試，歡迎加入。">
+<meta property="og:title" content="Eddie 的兩個 App 徵求測試夥伴">
+<meta property="og:description" content="山徑導航：走到叉路會提醒你。隨身口譯：打字、說話、面對面翻譯。沒廣告、不追蹤。">
+<meta property="og:image" content="https://eddiechen1234.github.io/pocket-interpreter/apps/card1.jpg">
+<style>
+:root{--ink:#1d2433;--sub:#5b6372;--bg:#fbf7f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(160deg,#fff4d6,#ffe1c2 50%,#d7f0ff);padding:56px 0 40px}
+h1{font-size:2.1rem;line-height:1.25;margin:0 0 12px}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,#ffcf4a 60%)}
+.lead{color:var(--sub);font-size:1.1rem;margin:0}
+.jump{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.jump a{padding:10px 18px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+section{padding:40px 0;border-bottom:1px solid #eadfcd}
+h2{font-size:1.6rem;margin:0 0 6px}
+.tagline{color:var(--sub);margin:0 0 18px}
+img.card{width:100%;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.12);margin:12px 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.feat div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.feat b{display:block}
+.feat span{color:var(--sub);font-size:.93rem}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:14px 22px;border-radius:14px;color:#fff;font-weight:700;text-decoration:none}
+.green{background:#3c7a4e}.blue{background:#1d6fd8}
+ol.steps{padding-left:1.3em}ol.steps li{margin:8px 0}
+.warn{background:#fff3e0;border-left:5px solid #f5a623;padding:12px 16px;border-radius:10px;color:#6a5a3c;font-size:.95rem}
+footer{padding:30px 0 50px;color:var(--sub);font-size:.9rem}
+footer a{color:inherit}
+</style></head><body>
+<header><div class="wrap">
+<h1>自己做的<em>兩個 App</em>，<br>徵求 12 位測試夥伴</h1>
+<p class="lead">沒廣告、不用帳號、不追蹤你。Google Play 規定新 App 要 12 人連續測試 14 天才能正式上架，有空的話幫我裝來試試 🙏</p>
+<div class="jump"><a href="#trail">🥾 山徑導航</a><a href="#pocket">🗣️ 隨身口譯</a><a href="#join">✋ 怎麼加入</a></div>
+</div></header>
+
+<main class="wrap">
+<section id="trail">
+<h2>🥾 山徑導航 TrailMate</h2>
+<p class="tagline">台灣登山用：走到叉路會提醒你，離線也能用。</p>
+<img class="card" src="apps/card2.jpg" alt="山徑導航：走到叉路，手機會叫你" loading="lazy">
+<div class="feat">
+<div><b>🧭 登山模式・叉路提醒</b><span>不用 GPX，打開就能爬。接近叉路時震動＋語音＋通知，螢幕關著也有效，手錶可同步；GPS 飄移會自動過濾。</span></div>
+<div><b>🛤️ 沿步道規劃路線</b><span>在地圖上點起點與經過點，照真的步道和公路計算距離、爬升/下降、預估步行時間，可做環狀路線。</span></div>
+<div><b>📂 GPX 導覽</b><span>匯入 GPX：高度剖面、公里標示、叉路轉彎提醒、偏離路線警告、兩點測距。</span></div>
+<div><b>🌅 日出日落</b><span>任何山頭的天亮、日出、日落、天黑時間，算算能不能天黑前下山。</span></div>
+<div><b>🔍 搜尋山名</b><span>山名、步道、地名直接跳過去；沒網路時改查離線地圖。</span></div>
+<div><b>🗺️ 離線魯地圖</b><span>App 內一鍵下載魯地圖（MOI.OSM Taiwan TOPO），沒訊號也能看圖、算叉路。</span></div>
+</div>
+<img class="card" src="apps/card3.jpg" alt="山徑導航其他功能" loading="lazy">
+<p class="warn">⚠️ 這是登山輔助工具，不能取代地圖判讀與安全裝備。請帶紙本地圖、頭燈、行動電源，並告知家人行程。</p>
+<a class="btn green" href="https://play.google.com/apps/testing/com.eddiechen.trailmate">加入山徑導航測試</a>
+<p style="font-size:.9rem;color:var(--sub)">Android 8.0 以上・<a href="trailmate-privacy.html">隱私權政策</a>：位置只在手機上處理，不上傳。</p>
+</section>
+
+<section id="pocket">
+<h2>🗣️ 隨身口譯</h2>
+<p class="tagline">出國嘴巴卡住？打字、說話、面對面都能翻。</p>
+<img class="card" src="apps/card4.jpg" alt="隨身口譯畫面" loading="lazy">
+<div class="feat">
+<div><b>⌨️ 打字翻譯</b><span>41 種語言，下載語言包後可離線翻譯；自動保存最近紀錄。</span></div>
+<div><b>🎤 說話翻譯</b><span>講完自動辨識、翻譯、唸出來。</span></div>
+<div><b>👫 面對面對話</b><span>手機放桌上，上下兩邊各講各的語言，對方那半邊會轉過來給他看。</span></div>
+<div><b>📖 旅遊常用語</b><span>問候、用餐、交通、購物、住宿、緊急，點一下就朗讀。</span></div>
+</div>
+<a class="btn blue" href="https://play.google.com/apps/testing/com.eddiechen.pocketinterpreter">加入隨身口譯測試</a>
+<p style="font-size:.9rem;color:var(--sub)">Android 7.0 以上・開源：<a href="https://github.com/eddiechen1234/pocket-interpreter">GitHub</a>・<a href="privacy.html">隱私權政策</a></p>
+</section>
+
+<section id="join">
+<h2>✋ 怎麼加入測試</h2>
+<img class="card" src="apps/card5.jpg" alt="加入測試的 4 個步驟" loading="lazy">
+<ol class="steps">
+<li><b>私訊我你的 Gmail</b>（Threads 私訊），說要測哪一個，或兩個都測。請不要把 Gmail 貼在公開留言。</li>
+<li>我把你加進測試名單後會回你。</li>
+<li>用<b>同一個 Gmail</b>打開上面的測試連結，按「成為測試人員」。</li>
+<li>到 Play 商店安裝，<b>留著 14 天</b>不要刪；不用每天用。遇到問題或有建議，歡迎直接回報。</li>
+</ol>
+<p class="warn">目前只有 Android 版。若連結顯示「找不到」，通常是還沒被加進名單，或 Play 商店登入的不是同一個 Gmail。</p>
+</section>
+</main>
+<footer class="wrap">© 2026 Eddie Chen・個人開發者・兩個 App 都沒有廣告與追蹤 SDK</footer>
+</body></html>

@@ -386,6 +386,20 @@ public class MainActivity extends Activity {
         ImageView share = ui.iconButton(R.drawable.ic_share, "分享", ui.sub, 0, 44, 12);
         share.setOnClickListener(v -> share(src.getText().toString()));
         r.addView(share, ui.size(44, 44, 0));
+        View gap = new View(this);
+        r.addView(gap, new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView show = ui.text("放大給對方看", 14, ui.chipText, true);
+        show.setGravity(Gravity.CENTER_VERTICAL);
+        show.setPadding(ui.dp(12), 0, ui.dp(14), 0);
+        show.setBackground(ui.touchRound(ui.chip, 22, 0));
+        android.graphics.drawable.Drawable fs = getDrawable(R.drawable.ic_fullscreen).mutate();
+        fs.setTint(ui.chipText);
+        fs.setBounds(0, 0, ui.dp(18), ui.dp(18));
+        show.setCompoundDrawables(fs, null, null, null);
+        show.setCompoundDrawablePadding(ui.dp(6));
+        show.setContentDescription("放大給對方看");
+        show.setOnClickListener(v -> showBig(src.getText().toString(), lang.idx));
+        r.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44)));
         return r;
     }
 
@@ -832,6 +846,17 @@ public class MainActivity extends Activity {
     }
 
     void translate(final String q, final String f, final String t, final Done done, final Runnable failed) {
+        // Built-in phrases have hand-checked translations: use them instead of machine translation
+        final String builtIn = "zh-TW".equals(f) ? Phrasebook.get(q.trim(), t) : null;
+        if (builtIn != null) {
+            main.post(() -> {
+                if (isFinishing()) return;
+                history.add(f, t, q, builtIn);
+                renderHistory();
+                done.on(builtIn, TranslateEngine.LOCAL);
+            });
+            return;
+        }
         net.submit(() -> {
             TranslateEngine.Result r = null;
             String err = null;
@@ -882,6 +907,51 @@ public class MainActivity extends Activity {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "pi");
     }
 
+    /** Full-screen card with the translation in very large type, to hold up for the other person. */
+    void showBig(final String text, final int langIdx) {
+        if (text == null || text.trim().isEmpty() || text.equals("翻譯中…")) return;
+        final android.app.Dialog d = new android.app.Dialog(this, android.R.style.Theme_Material_Light_NoActionBar_Fullscreen);
+        LinearLayout root = ui.col();
+        root.setBackgroundColor(Color.WHITE);
+        root.setPadding(ui.dp(24), ui.dp(24), ui.dp(24), ui.dp(24));
+        final TextView big = new TextView(this);
+        big.setText(text);
+        big.setTextColor(0xFF0F172A);
+        big.setGravity(Gravity.CENTER);
+        big.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        int len = text.codePointCount(0, text.length());
+        big.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, len <= 6 ? 72 : len <= 14 ? 54 : len <= 30 ? 40 : len <= 60 ? 30 : 24);
+        big.setLineSpacing(0, 1.15f);
+        ScrollView sv = new ScrollView(this);
+        sv.setFillViewport(true);
+        FrameLayout holder = new FrameLayout(this);
+        holder.addView(big, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        sv.addView(holder);
+        root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        TextView hint = ui.text(Lang.name(langIdx) + "・點文字可朗讀", 14, 0xFF64748B, false);
+        hint.setGravity(Gravity.CENTER);
+        root.addView(hint, ui.full(8));
+        LinearLayout bar = ui.row();
+        bar.setGravity(Gravity.CENTER);
+        TextView flip = ui.text("↻ 轉向對方", 16, 0xFF1D4ED8, true);
+        flip.setGravity(Gravity.CENTER);
+        flip.setBackground(ui.touchRound(0xFFEAF1FF, 24, 0));
+        flip.setOnClickListener(v -> root.setRotation(root.getRotation() == 0f ? 180f : 0f));
+        bar.addView(flip, new LinearLayout.LayoutParams(0, ui.dp(48), 1f));
+        TextView close = ui.text("關閉", 16, Color.WHITE, true);
+        close.setGravity(Gravity.CENTER);
+        close.setBackground(ui.touchRound(0xFF2563EB, 24, 0));
+        close.setOnClickListener(v -> d.dismiss());
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ui.dp(48), 1f);
+        cp.setMargins(ui.dp(12), 0, 0, 0);
+        bar.addView(close, cp);
+        root.addView(bar, ui.full(12));
+        big.setOnClickListener(v -> speak(text, langIdx));
+        d.setContentView(root);
+        if (d.getWindow() != null) d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        d.show();
+    }
+
     String versionName() {
         try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
     }
@@ -896,6 +966,7 @@ public class MainActivity extends Activity {
         box.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), ui.dp(8));
         TextView msg = ui.text("• 翻譯優先使用 Google ML Kit 離線模型，在手機上完成，文字不會上傳。每種語言第一次使用時會下載約 30MB 的模型。\n"
                 + "• 模型還沒下載好，或 ML Kit 不支援的語言（緬甸文、高棉文、寮文、尼泊爾文、蒙古文），會把要翻譯的文字送到 MyMemory 線上翻譯服務。\n"
+                + "• 常用語的英、日、韓、泰、越文是人工校對過的內建翻譯，不需要網路。\n"
                 + "• 語音辨識與朗讀使用手機內建的語音服務。\n"
                 + "• 沒有廣告、沒有分析追蹤、不需要帳號；設定與翻譯紀錄只存在這支手機。", 14, ui.text, false);
         msg.setLineSpacing(0, 1.25f);

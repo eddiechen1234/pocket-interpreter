@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         // Every CI run gets a higher versionCode, so any build can be uploaded to Play.
         versionCode = env("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "1.0.0"
+        versionName = "1.1.0"
     }
 
     signingConfigs {

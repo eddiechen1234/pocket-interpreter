@@ -6,7 +6,7 @@
 隨身口譯 - 語音翻譯・對話翻譯
 
 **簡短說明**（≤80 字）
-說話就翻譯，面對面對話模式，可離線使用。無廣告、無追蹤、開放原始碼。
+說話就翻譯，面對面對話模式，可離線使用。無廣告、免帳號、開放原始碼。
 
 **完整說明**
 隨身口譯是一個乾淨、好用的翻譯工具，出國旅遊、和外國朋友聊天都能派上用場。
@@ -26,7 +26,7 @@
 
 【乾淨、尊重隱私】
 • 沒有廣告
-• 沒有分析追蹤、不需要帳號
+• 不需要帳號
 • 只需要麥克風與網路權限
 • 開放原始碼：github.com/eddiechen1234/pocket-interpreter
 
@@ -60,7 +60,7 @@ Chinese (Traditional / Simplified), English, Japanese, Korean, Thai, Vietnamese,
 
 CLEAN AND PRIVATE
 • No ads
-• No analytics, no account
+• No account
 • Only microphone and internet permissions
 • Open source: github.com/eddiechen1234/pocket-interpreter
 

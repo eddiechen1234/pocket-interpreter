@@ -3,9 +3,9 @@
 <img src="store/icon-512.png" width="96" align="right" alt="icon">
 
 開放原始碼的 Android 翻譯 App：文字、語音、面對面對話翻譯，加上旅遊常用語。
-**沒有廣告、沒有分析追蹤、不需要帳號。**
+**沒有廣告、不需要帳號。**
 
-An open-source Android translator for text, voice and face-to-face conversations. No ads, no tracking, no account.
+An open-source Android translator for text, voice and face-to-face conversations. No ads, no account.
 
 ## 功能
 
@@ -31,7 +31,7 @@ An open-source Android translator for text, voice and face-to-face conversations
 
 ## 隱私權
 
-權限只有麥克風與網路。詳見 [隱私權政策](https://eddiechen1234.github.io/pocket-interpreter/privacy.html)（原始檔在 [`docs/privacy.html`](docs/privacy.html)）。
+權限只有麥克風與網路。Google ML Kit 會把裝置資訊、識別碼、效能數據和翻譯的語言組合傳給 Google，用於診斷和使用情形分析。詳見 [隱私權政策](https://eddiechen1234.github.io/pocket-interpreter/privacy.html)（原始檔在 [`docs/privacy.html`](docs/privacy.html)）。
 
 ## 編譯
 

@@ -50,7 +50,7 @@ import java.util.concurrent.Executors;
 
 /**
  * 隨身口譯 Pocket Interpreter — text, voice and face-to-face conversation translation.
- * No ads, no analytics, no account. Translation engine: see {@link TranslateEngine}.
+ * No ads, no account. ML Kit sends usage data to Google (see docs/privacy.html). Translation engine: see {@link TranslateEngine}.
  */
 public class MainActivity extends Activity {
 
@@ -179,7 +179,7 @@ public class MainActivity extends Activity {
         h.setPadding(ui.dp(20), ui.dp(14), ui.dp(8), ui.dp(14));
         LinearLayout titles = ui.col();
         titles.addView(ui.text(getString(R.string.app_name), 21, Color.WHITE, true));
-        titles.addView(ui.text("可離線翻譯・無廣告・無追蹤", 12, 0xD9FFFFFF, false));
+        titles.addView(ui.text("可離線翻譯・無廣告・免帳號", 12, 0xD9FFFFFF, false));
         h.addView(titles, ui.weight(1, 0));
         ImageView info = ui.iconButton(R.drawable.ic_info, "關於與隱私權", Color.WHITE, 0, 44, 10);
         info.setOnClickListener(v -> showAbout());
@@ -965,10 +965,11 @@ public class MainActivity extends Activity {
         LinearLayout box = ui.col();
         box.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), ui.dp(8));
         TextView msg = ui.text("• 翻譯優先使用 Google ML Kit 離線模型，在手機上完成，文字不會上傳。每種語言第一次使用時會下載約 30MB 的模型。\n"
-                + "• 模型還沒下載好，或 ML Kit 不支援的語言（緬甸文、高棉文、寮文、尼泊爾文、蒙古文），會把要翻譯的文字送到 MyMemory 線上翻譯服務。\n"
-                + "• 常用語的英、日、韓、泰、越文是人工校對過的內建翻譯，不需要網路。\n"
+                + "• 模型還沒下載好、ML Kit 不支援的語言（緬甸文、高棉文、寮文、尼泊爾文、蒙古文），或在 Android 9 以下的手機翻成繁體中文、做繁簡轉換時，會把要翻譯的文字送到 MyMemory 線上翻譯服務，對方會保存這些文字。\n"
+                + "• 常用語的英、日、韓、泰、越文是內建的固定翻譯，不需要網路。\n"
                 + "• 語音辨識與朗讀使用手機內建的語音服務。\n"
-                + "• 沒有廣告、沒有分析追蹤、不需要帳號；設定與翻譯紀錄只存在這支手機。", 14, ui.text, false);
+                + "• Google ML Kit 會把裝置資訊、識別碼、效能數據和翻譯的語言組合傳給 Google，用於診斷和使用情形分析。\n"
+                + "• 沒有廣告、不需要帳號；設定與翻譯紀錄只存在這支手機。", 14, ui.text, false);
         msg.setLineSpacing(0, 1.25f);
         box.addView(msg);
         String[][] links = {
